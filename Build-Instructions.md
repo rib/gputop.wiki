@@ -1,4 +1,4 @@
-We should be able to improve on this, but here's something of a brain dump of how to build the drivers needed by GPU Top (these are still in development) and some other dependencies.
+Please help improve this documentation if you hit any difficulties following it, but here's an initial brain dump of how to build the drivers needed by GPU Top (these are still in development) and its dependencies.
 
 I've tried to avoid assuming much prior experience with building the kernel or even Linux packages so of course if you know what you're doing feel free to diverge however suits you.
 
@@ -185,6 +185,5 @@ If you run gputop --help it shows what environment variables are set.
 
 To run without the 'gputop' tool, for example:
 
-    GPUTOP_MODE=remote GPUTOP_GL_LIBRARY=~/local/lib/libGL.so
-LD_LIBRARY_PATH=~/local/lib/wrappers:$LD_LIBRARY_PATH glxgears
+    GPUTOP_MODE=remote GPUTOP_GL_LIBRARY=~/local/lib/libGL.so LD_LIBRARY_PATH=~/local/lib/wrappers:$LD_LIBRARY_PATH glxgears
 
