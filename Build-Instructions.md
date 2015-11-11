@@ -2,6 +2,8 @@ Please help improve this documentation if you hit any difficulties following it,
 
 I've tried to avoid assuming much prior experience with building the kernel or even Linux packages so of course if you know what you're doing feel free to diverge however suits you.
 
+**Note: these instructions will only work for Haswell or newer hardware, up to Skylake currently.**
+
 # Prep
 
 For the different userspace components the instructions assume everything will be installed to a common prefix in your home directory. I'll assume the directory is ~/local. To ensure that the configuration scripts for building can find dependencies create a ~/local/bashrc file to setup some environment variables like PATH, PKG_CONFIG_PATH like LD_LIBRARY_PATH:
