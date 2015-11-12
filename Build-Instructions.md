@@ -104,6 +104,8 @@ Later if fetching newer version of the driver it should typically only be necess
     git checkout -b wip/rib/i915-perf-properties origin/wip/rib/i915-perf-properties
     ./autogen.sh
     ./configure --prefix=~/local
+    make
+    make install
 
 ## mesa
 
