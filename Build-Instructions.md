@@ -33,15 +33,12 @@ There are two modes in which GPU Top access Gen performance metrics.
 
  In this mode GPU Top collects metrics via Mesa, OpenGL using an extension called [GL_INTEL_performance_query](https://www.opengl.org/registry/specs/INTEL/performance_query.txt). Internally Mesa gets metrics through the same 'i915 perf' interface as for system wide metrics. The repo for the mesa driver is here: [https://github.com/rib/mesa/](https://github.com/rib/mesa/). Mesa depends on libdrm as a library that wraps the kernel graphics interfaces, and a branch of libdrm is maintained here: [https://github.com/rib/drm](https://github.com/rib/drm)
 
-Currently my latest work is under branches named
-'wip/rib/i915-perf-properties'. Soon these will be pushed
-to 'wip/rib/oa-next' once they have had a bit more testing (I still
-need to test them on Broadwell+)
+Currently my latest work is under branches named 'wip/rib/oa-next'.
 
 ## Kernel:
 
     git clone https://github.com/rib/linux
-    git checkout -b wip/rib/i915-perf-properties origin/wip/rib/i915-perf-properties
+    git checkout -b wip/rib/oa-next origin/wip/rib/oa-next
 
 Configure the build to only build what's currently needed by your running machine, to minimize what needs to be built:
 
@@ -101,7 +98,7 @@ Later if fetching newer version of the driver it should typically only be necess
 
     git clone https://github.com/rib/drm
     cd drm
-    git checkout -b wip/rib/i915-perf-properties origin/wip/rib/i915-perf-properties
+    git checkout -b wip/rib/oa-next origin/wip/rib/oa-next
     ./autogen.sh
     ./configure --prefix=~/local
     make
@@ -113,7 +110,7 @@ For a more minimal build, I configure Mesa something like:
 
     git clone https://github.com/rib/mesa
     cd mesa
-    git checkout -b wip/rib/i915-perf-properties origin/wip/rib/i915-perf-properties
+    git checkout -b wip/rib/oa-next origin/wip/rib/oa-next
     ./autogen.sh
     ./configure --prefix=~/local --with-dri-drivers=i965 --enable-gles2 --with-egl-platforms=drm,x11 --with-gallium-drivers=
     make
@@ -162,7 +159,6 @@ At least on Ubuntu 14.04 it's currently necessary to build libprotobuf from sour
 # Building GPU Top
 
     git clone https://github.com/rib/gputop
-    git checkout -b wip/rib/i915-perf-properties origin/wip/rib/i915-perf-properties
     ./autogen.sh
     ./configure --prefix=~/local
 
