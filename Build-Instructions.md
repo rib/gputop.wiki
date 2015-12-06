@@ -40,7 +40,7 @@ Currently my latest work is under branches named 'wip/rib/oa-next'.
     git clone https://github.com/rib/linux
     git checkout -b wip/rib/oa-next origin/wip/rib/oa-next
 
-Configure the build to only build what's currently needed by your running machine, to minimize what needs to be built:
+Configure the build to only build what's currently needed by your running machine, to minimize what needs to be built *(TIP: plug in any USB devices you use frequently, including a USB stick, so won't have to always reboot to your distro kernel for basic USB functionality)*:
 
     make localmodconfig
 
@@ -181,9 +181,10 @@ For the web ui pass --remote as an argument to gputop and then navigate to http:
 
 For reference the 'gputop' program is only a launcher program that sets certain environment variables before running a given program. If you need to use a debugger with gputop it is sometimes better to avoid running the gputop tool and instead set the environment variables manually.
 
-If you run gputop --help it shows what environment variables are set.
+If you run `gputop --help` it shows a description of what environment variables are set.
 
 To run without the 'gputop' tool, for example:
 
     GPUTOP_MODE=remote GPUTOP_GL_LIBRARY=~/local/lib/libGL.so LD_LIBRARY_PATH=~/local/lib/wrappers:$LD_LIBRARY_PATH glxgears
 
+If you run `gputop --dry-run [options...] [command...]` it will print out how the variables are initialized for those options which can be copy / pasted into a shell.
