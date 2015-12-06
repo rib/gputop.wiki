@@ -23,15 +23,19 @@ Or
 
 # Building The Driver:
 
-There are two modes in which GPU Top access Gen performance metrics.
+There are three modes in which GPU Top access Gen performance metrics.
 
-1. System Wide Metrics
+1. System Wide i915 Perf Metrics
 
  In this mode GPU Top collects metrics directly from the kernel via an 'i915 perf' interface. The git repo for this is here: [https://github.com/rib/linux](https://github.com/rib/linux)
 
-2. Single Context Metrics
+2. Single Context i915 Perf Metrics
 
- In this mode GPU Top collects metrics via Mesa, OpenGL using an extension called [GL_INTEL_performance_query](https://www.opengl.org/registry/specs/INTEL/performance_query.txt). Internally Mesa gets metrics through the same 'i915 perf' interface as for system wide metrics. The repo for the mesa driver is here: [https://github.com/rib/mesa/](https://github.com/rib/mesa/). Mesa depends on libdrm as a library that wraps the kernel graphics interfaces, and a branch of libdrm is maintained here: [https://github.com/rib/drm](https://github.com/rib/drm)
+ Similar System Wide metrics above except the `ioctl` symbol is intercepted for a given application via an [LD_PRELOAD](http://man7.org/linux/man-pages/man8/ld.so.8.html) library to be able to see the handles that identify a specific context to request metrics for. (This has no further external dependency than the kernel driver as above.)
+
+3. Single Context OpenGL GL_INTEL_performance_query Metrics
+
+ In this mode GPU Top collects metrics via Mesa, OpenGL using an extension called [GL_INTEL_performance_query](https://www.opengl.org/registry/specs/INTEL/performance_query.txt). Internally Mesa gets metrics through the same 'i915 perf' interface as above. The repo for the mesa driver is here: [https://github.com/rib/mesa/](https://github.com/rib/mesa/). Mesa depends on libdrm as a library that wraps the kernel graphics interfaces, and a branch of libdrm is maintained here: [https://github.com/rib/drm](https://github.com/rib/drm)
 
 Currently my latest work is under branches named 'wip/rib/oa-next'.
 
