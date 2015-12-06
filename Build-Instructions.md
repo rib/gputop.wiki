@@ -120,6 +120,8 @@ For a more minimal build, I configure Mesa something like:
 
 To be able to support the remote GPU Top UI, we're using Emscripten to handle counter normalization in the browser which depends on a special branch of llvm that needs to be built...
 
+**Note: Beware trying to use a distro 'emscripten' package to avoid needing to build llvm-fastcomp as described below. At least our experience so far has been that the version of emscripten packaged for Ubuntu has some bugs that affected the running of the Web UI.**
+
 ## LLVM 'Fastcomp' backend
 
 Note: this takes quite a while to build, though you should only need to do it once.
