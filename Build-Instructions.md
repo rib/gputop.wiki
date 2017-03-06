@@ -17,7 +17,7 @@ Or
 
 # Building The Driver:
 
-The metrics gputop visualizes depend on a new drm 'i915 perf' kernel interface that's not yet upstream, so for now you need to follow these [https://github.com/rib/linux/wiki/Build-Instructions](i915-perf kernel build instructions) first.
+The metrics gputop visualizes depend on a new drm 'i915 perf' kernel interface that's not yet upstream, so for now you need to follow these [i915-perf kernel build instructions](https://github.com/rib/linux/wiki/Build-Instructions) first.
 
 **Note: So far the driver supports Haswell, Broadwell, Cherryview and Skylake.**
 
