@@ -15,37 +15,46 @@ Or
 
     . ~/local/bashrc
 
+
+GPUTop uses the meson build system. On a recent distribution you can install meson with :
+
+    sudo apt-get install meson
+
+Alternatively you can use the pip distribution mechanism :
+
+    sudo pip3 install meson
+
+GPUTop has minimal dependencies :
+
+    sudo apt-get install libssl-dev
+
+If you want to build the UI, also install the following dependencies :
+
+    sudo apt-get install libgl1-mesa-dev libegl1-mesa-dev libglfw3-dev libepoxy-dev
+
+
 # Building The Driver:
 
-The metrics gputop visualizes depend on a new drm 'i915 perf' kernel interface that's not yet upstream, so for now you need to follow these [i915-perf kernel build instructions](https://github.com/rib/linux/wiki/Build-Instructions) first.
+Some parts of the GPUTop UI rely on 'i915 perf' features that are not yet upstream. To enable all of the features built into the UI, should checkout the kernel at the following location : https://github.com/djdeath/linux
+And build the wip/djdeath/oa-next branch.
 
-**Note: So far the driver supports Haswell, Broadwell, Cherryview, Skylake and Kabylake.**
+Otherwise a stable kernel 4.13+ will give basic functionalities.
 
-## libprotobuf
-
-This is currently the only required external dependency gputop has and if you're lucky your distro's dev package is fine, but at least on Ubuntu 14.04 it's necessary to build libprotobuf from source:
-
-    git clone https://github.com/google/protobuf
-    ./autogen.sh
-    ./configure --prefix=~/local
-    make
-    make install
 
 # Building GPU Top
 
     git clone https://github.com/rib/gputop
-    ./autogen.sh
-    ./configure --prefix=~/local
+    meson . build
 
-See the summary output at the end to check what features are enabled for the build.
+If you also want to build the GPUTop UI run :
 
-By default building the web ui is disabled, and since that depends on setting up the Emscripten toolchain first, notes for building the web ui are covered after these more basic build instructions. *Noteably though it works to use the web ui hosted at [http://gputop.github.io](http://gputop.github.io) with local targets, when you aren't building the web ui yourself*
-
-By default the node.js tools, including a terminal based UI (`gputop-term`) and a tool for dumping metrics to a CSV file (`gputop-csv`) are enabled so long as the configure script finds node >= 6, node-gyp >=3 and npm installed. `--disable-node-clients` can explicitly disable these if you hit build issues with them for some reason.
+    meson . build -Dnative_ui=true
 
 Okay, build and install gputop:
 
-    make install
+    ninja -C build
+    ninja -C build install
+
 
 # Running GPU Top
 
@@ -57,63 +66,42 @@ Notably gputop is just a convenience for setting various environment variables b
 
 Once the gputop server is running then there are a number of clients that can be used to connect and visualize the available metrics.
 
+It is recommended to run GPUTop as root.
+
+
 ## Connecting The Web UI
 
-Assuming the web ui hasn't been built so far it's still possible to connect to the gputop server using the UI hosted on github by browsing to [http://gputop.github.io?target=localhost](http://gputop.github.io?target=localhost).
+Assuming the web ui hasn't been built so far it's still possible to connect to the gputop server using the UI hosted on github by browsing to [https://gputop.com?remoteHost=127.0.0.1&remotePort=7890](https://gputop.com?remoteHost=127.0.0.1&remotePort=7890).
 
 If the web ui has been built then instead browse to [http://localhost:7890](http://localhost:7890)
 
-## Terminal UI
-
-There is a terminal based UI (early stages of development at time of writting) which can be run as:
-
-    gputop-term
 
 ## CSV output
 
-`gputop-csv` is a tool that can connect to the gputop server and log metrics in a CSV output format. For example run as:
+`gputop-wrapper` is a tool that can connect to the gputop server and log metrics in a CSV output format. For example run as:
 
-    gputop-csv -m RenderBasic -c Timestamp,EuActive -f eu-active-log.csv
+    gputop-wrapper -m RenderBasic -c Timestamp,EuActive -o eu-active-log.csv
 
-See `gputop-csv --help` for more details. Running `gputop-csv` without arguments tries to help you discover what metrics are available, or running like `gputop-csv -m list` and `gputop -m RenderBasic -c list` can explicitly query the available metric sets and counters.
+See `gputop-wrapper --help` for more details. Running `gputop-wrapper` without arguments tries to help you discover what metrics are available and `gputop -m RenderBasic` can explicitly query the available metric sets and counters.
 
 
 # Building The Web UI
 
-For gputop's web ui we're using Emscripten to handle compiling the generated C code we use for normalizing the counters into JavaScript and the Emscripten toolchain currently depends on a special branch of llvm (llvm-fastcomp) that needs to be built first.
-
-**Note: Beware trying to use a distro 'emscripten' package to avoid needing to build llvm-fastcomp as described below. At least on Ubuntu their Emscripten packages haven't been usable in our experience.**
-
-## LLVM Fastcomp backend
-
-Note: this takes quite a while to build, though you should only need to do it once.
-
-    git clone https://github.com/kripken/emscripten-fastcomp
-    git clone https://github.com/kripken/emscripten-fastcomp-clang emscripten-fastcomp/tools/clang
-    mkdir emscripten-fastcomp/build
-    cd emscripten-fastcomp/build
-    cmake .. -DCMAKE_INSTALL_PREFIX=~/local -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGETS_TO_BUILD="X86;JSBackend" -DLLVM_INCLUDE_EXAMPLES=OFF -DLLVM_INCLUDE_TESTS=OFF -DCLANG_INCLUDE_TESTS=OFF
-    make -j4
-    make install
-
-Add the following to ~/local/bashrc if you followed the Prep section instructions:
-
-    export LLVM=~/local/bin
-
-After building llvm-fastcomp, fetch emscripten itself:
+The process of building the Web UI is similar to a normal build. It just requires to install the emscripten compiler.
 
 ## Emscripten
 
-    git clone https://github.com/kripken/emscripten.git
-
-If you followed the Prep section instructions add the following line to ~/local/bashrc:
-
-    export PATH=~/local/bin:~/src/emscripten:$PATH
-
-Check the Emscripten compiler runs with:
-
-    emcc -v
+   cd /opt && curl https://s3.amazonaws.com/mozilla-games/emscripten/releases/emsdk-portable.tar.gz | tar xvz
+   cd /opt/emsdk-portable && ./emsdk install sdk-1.37.27-64bit
+   chmod go+rX -R /opt/emsdk-portable
 
 ## Re-building gputop
 
-With the Emscripten toolchain set up then enabling building of the web ui can be done by passing `--enable-web-ui` when running the `./configure` script.
+   meson . build-webui -Dwebui=true --cross=scripts/meson-cross/emscripten-docker-debug.txt
+   ninja -C build-webui
+
+Then copy the generated files :
+
+   cp build-webui/gputop-ui/* gputop-ui/
+
+Finally you can serve the UI from the gputop-ui directory with the server of your choice.

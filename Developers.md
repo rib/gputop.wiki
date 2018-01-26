@@ -36,7 +36,7 @@ Shared code for handling counter normalization. Better suited to C than Javascri
     gputop-client-c-runtime.c - some shared (between different runtime environments) logging utilities
 
 
-* `gputop-client-c.js` - Node.js module's 'main' file 
+* `gputop-client-c.js` - Node.js module's 'main' file
 * `gputop-client-c-bindings.cpp` - Node.js Javascript bindings (V8 bindings) for all client-side C entry points
 * `gputop-client-c-bindings.h` - Some types for the Node.js bindings
 * `gputop-client-c-runtime-bindings.cpp` - Implementation of the runtime interface for Node.js
@@ -49,28 +49,3 @@ Shared code for handling counter normalization. Better suited to C than Javascri
 * `oa-hsw.c`
 * `oa-skl.c`
 * `oa-chv.c`
-
-## gputop-client/
-Shared client-side Javascript (shared between node.js clients and the web ui)
-
-## Clients:
-
-* `gputop-csv/` - node.js client for writing OA metrics to a CSV file
-* `gputop-webui/` - A html + javascript web based UI, depending on Emscripten to compile and share the gputop-client-c code for normalizing OA counters.
-* `gputop-tracepoints/` - node.js client for requesting Linux tracepoint data via gputop (work in progress)
-* `gputop-term/` - A node.js text based, terminal UI (work in progress)
-
-## Misc:
-
-* `gputop-data/`
-** `oa-*.xml` - XML files describing OA metrics
-** `gputop.proto` - Protobuf messages used as part of RPC requests/responses between clients and the server
-* `scripts/` - Python scripts for working with the XML description of OA metrics; including generating C code for normalizing the counters.
-
-## Third party code:
-
-* `libuv/` - General IO utilities api and mainloop library
-* `protobuf-c/` - C api for using protocol buffers
-* `protoc-c/` - tool for generating boilerplate C code from .proto protocol buffer files
-* `h2o/` - http web server library
-* `h2o/wslay/` - C websockets library used by the gputop-server
