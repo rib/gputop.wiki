@@ -94,17 +94,17 @@ The process of building the Web UI is similar to a normal build. It just require
 
 ## Emscripten
 
-   cd /opt && curl https://s3.amazonaws.com/mozilla-games/emscripten/releases/emsdk-portable.tar.gz | tar xvz
-   cd /opt/emsdk-portable && ./emsdk install sdk-1.37.27-64bit
-   chmod go+rX -R /opt/emsdk-portable
+    cd /opt && curl https://s3.amazonaws.com/mozilla-games/emscripten/releases/emsdk-portable.tar.gz | tar xvz
+    cd /opt/emsdk-portable && ./emsdk install sdk-1.37.27-64bit
+    chmod go+rX -R /opt/emsdk-portable
 
 ## Re-building gputop
 
-   meson . build-webui -Dwebui=true --cross=scripts/meson-cross/emscripten-docker-debug.txt
-   ninja -C build-webui
+    meson . build-webui -Dwebui=true --cross=scripts/meson-cross/emscripten-docker-debug.txt
+    ninja -C build-webui
 
 Then copy the generated files :
 
-   cp build-webui/gputop-ui/* gputop-ui/
+    cp build-webui/gputop-ui/* gputop-ui/
 
-Finally you can serve the UI from the gputop-ui directory with the server of your choice.
+Finally you can serve the UI from the gputop-ui directory with a web server of your choice.
