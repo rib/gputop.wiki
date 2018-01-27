@@ -43,7 +43,10 @@ Otherwise a stable kernel 4.13+ will give basic functionalities.
 
 # Building GPU Top
 
+Checkout and configure :
+
     git clone https://github.com/rib/gputop
+    cd gputop
     meson . build
 
 If you also want to build the GPUTop UI run :
