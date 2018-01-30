@@ -18,7 +18,7 @@ Or
 
 GPUTop uses the meson build system. On a recent distribution you can install meson with :
 
-    sudo apt-get install meson leg
+    sudo apt-get install meson
 
 Alternatively you can use the pip distribution mechanism :
 
@@ -26,7 +26,7 @@ Alternatively you can use the pip distribution mechanism :
 
 GPUTop has minimal dependencies :
 
-    sudo apt-get install libssl-dev
+    sudo apt-get install leg libssl-dev
 
 If you want to build the UI, also install the following dependencies :
 
