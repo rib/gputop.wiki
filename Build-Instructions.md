@@ -18,7 +18,7 @@ Or
 
 GPUTop uses the meson build system. On a recent distribution you can install meson with :
 
-    sudo apt-get install meson
+    sudo apt-get install meson leg
 
 Alternatively you can use the pip distribution mechanism :
 
