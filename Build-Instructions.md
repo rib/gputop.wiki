@@ -26,7 +26,7 @@ Alternatively you can use the pip distribution mechanism :
 
 GPUTop has minimal dependencies :
 
-    sudo apt-get install leg libssl-dev
+    sudo apt-get install libssl-dev
 
 If you want to build the UI, also install the following dependencies :
 
@@ -39,6 +39,7 @@ Some parts of the GPUTop UI rely on 'i915 perf' features that are not yet upstre
 And build the wip/djdeath/oa-next branch.
 
 Otherwise a stable kernel 4.13+ will give basic functionalities.
+A kernel 4.15+ will give the ability to list processes.
 
 
 # Building GPU Top
