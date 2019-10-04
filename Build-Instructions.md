@@ -2,16 +2,16 @@
 
 # Prep
 
-These instructions describe building and installing gputop to ~/local/gputop in your home directory and assume that your PATH and LD_LIBRARY_PATH environment variables are setup so you can run things from there once installed. If you don't already have your own way of managing separate install prefixes for projects then you can create a ~/local/bashrc file like:
+These instructions describe building and installing gputop to `~/local/gputop` (in your home directory) and assume that your PATH and LD_LIBRARY_PATH environment variables are configured to run things from this path. If you don't already have a method for managing separate install prefixes of projects, you can create a `~/local/bashrc` file:
 
     export PATH=~/local/bin:$PATH
     export LD_LIBRARY_PATH=~/local/lib:$LD_LIBRARY_PATH
 
-and the instructions below then assume that this file has been evaluated in your current shell e.g. with:
+and source the in your current shell with:
 
     source ~/local/bashrc
 
-Or
+or
 
     . ~/local/bashrc
 
@@ -22,39 +22,37 @@ GPUTop uses the meson build system. On a recent distribution you can install mes
 
 Alternatively you can use the pip distribution mechanism :
 
-    sudo pip3 install meson
+    sudo apt install python3-pip && sudo pip3 install meson
 
 GPUTop has minimal dependencies :
 
-    sudo apt-get install libssl-dev
+    sudo apt-get install libssl-dev python-mako
 
 If you want to build the UI, also install the following dependencies :
 
     sudo apt-get install libgl1-mesa-dev libegl1-mesa-dev libglfw3-dev libepoxy-dev
 
 
-# Building The Driver:
+# Building the Driver:
 
-Some parts of the GPUTop UI rely on 'i915 perf' features that are not yet upstream. To enable all of the features built into the UI, should checkout the kernel at the following location : https://github.com/djdeath/linux
-And build the wip/djdeath/oa-next branch.
+Some parts of the GPUTop UI rely on 'i915 perf' features that are not yet upstream. To enable all of the features built into the UI, should checkout the kernel from https://github.com/djdeath/linux and build the wip/djdeath/oa-next branch.
 
-Otherwise a stable kernel 4.13+ will give basic functionalities.
-A kernel 4.15+ will give the ability to list processes.
+Otherwise a stable kernel 4.13+ will give basic functionalities. A kernel 4.15+ will give the ability to list processes.
 
 
 # Building GPU Top
 
-Checkout and configure :
+Checkout and configure:
 
     git clone https://github.com/rib/gputop
     cd gputop
     meson . build
 
-If you also want to build the GPUTop UI run :
+If you also want to build the GPUTop UI run:
 
     meson . build -Dnative_ui=true
 
-Okay, build and install gputop:
+Finally, build and install gputop:
 
     ninja -C build
     ninja -C build install
@@ -73,11 +71,11 @@ Once the gputop server is running then there are a number of clients that can be
 It is recommended to run GPUTop as root.
 
 
-## Connecting The Web UI
+## Connecting the Web UI
 
-Assuming the web ui hasn't been built so far it's still possible to connect to the gputop server using the UI hosted on github by browsing to [https://gputop.com?remoteHost=127.0.0.1&remotePort=7890](https://gputop.com?remoteHost=127.0.0.1&remotePort=7890).
+Assuming the web UI hasn't been built so far it's still possible to connect to the gputop server using the UI hosted on github by browsing to [https://gputop.com?remoteHost=127.0.0.1&remotePort=7890](https://gputop.com?remoteHost=127.0.0.1&remotePort=7890).
 
-If the web ui has been built then instead browse to [http://localhost:7890](http://localhost:7890)
+If the web UI has been built then instead browse to [http://localhost:7890](http://localhost:7890)
 
 
 ## CSV output
@@ -89,7 +87,7 @@ If the web ui has been built then instead browse to [http://localhost:7890](http
 See `gputop-wrapper --help` for more details. Running `gputop-wrapper` without arguments tries to help you discover what metrics are available and `gputop -m RenderBasic` can explicitly query the available metric sets and counters.
 
 
-# Building The Web UI
+# Building the Web UI
 
 The process of building the Web UI is similar to a normal build. It just requires to install the emscripten compiler.
 
